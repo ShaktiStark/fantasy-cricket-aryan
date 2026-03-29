@@ -395,55 +395,6 @@
       </div>
       <div id="topbar-right">
         <span id="api-badge" class="badge" style="display:none"></span>
-        <button id="logout-btn" class="btn btn-ghost" onclick="logout()"
-          style="padding:6px 14px;font-size:12px;display:none">Logout</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ LOGIN ════════════════════════════════════════════════ -->
-  <div id="page-login" class="page active">
-    <div id="login-wrap">
-      <!-- orbs -->
-      <div class="orb"
-        style="width:200px;height:200px;background:radial-gradient(circle,#38bdf807,transparent 70%);left:5%;top:10%">
-      </div>
-      <div class="orb"
-        style="width:350px;height:350px;background:radial-gradient(circle,#3b82f607,transparent 70%);left:60%;top:40%">
-      </div>
-      <div class="orb"
-        style="width:500px;height:500px;background:radial-gradient(circle,#38bdf807,transparent 70%);left:20%;top:60%">
-      </div>
-
-      <div class="fu" style="width:100%;max-width:400px;position:relative;z-index:1">
-        <div class="ta-center mb-28" style="margin-bottom:36px">
-          <div style="font-size:56px;margin-bottom:10px">🏏</div>
-          <h1 style="font-size:26px;font-weight:900;color:var(--txt);letter-spacing:3px">FANTASY CRICKET shakz</h1>
-          <div style="font-size:11px;color:var(--acc);letter-spacing:5px;margin-top:4px;font-weight:700">LEAGUE PLATFORM
-          </div>
-        </div>
-
-        <div id="login-choose" class="flex flex-col gap-14">
-          <button class="btn btn-primary" style="padding:16px;font-size:15px;border-radius:14px"
-            onclick="playerLogin()">👤 &nbsp; Player Login</button>
-          <button class="btn btn-ghost" style="padding:16px;font-size:15px;border-radius:14px"
-            onclick="showAdminForm()">🔐 &nbsp; Admin Login</button>
-        </div>
-
-        <div id="login-form" style="display:none">
-          <div class="card fu">
-            <div class="lbl">🔐 Admin Login</div>
-            <div class="flex flex-col gap-12" style="margin-top:12px">
-              <input id="login-pass" class="inp" type="password" placeholder="Admin Password"
-                onkeydown="if(event.key==='Enter')doAdminLogin()" />
-              <div id="login-err" style="color:var(--err);font-size:12px;display:none"></div>
-              <div class="flex gap-10">
-                <button class="btn btn-primary flex-1" onclick="doAdminLogin()">Login →</button>
-                <button class="btn btn-ghost" onclick="backToChoose()">Back</button>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>

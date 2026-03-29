@@ -79,7 +79,7 @@ export function playerTotalWithCap(player, tournament) {
 
   // Fallback: points applied at team/tournament level (no matchPoints entry)
 
-  return Math.round(matchTotal * 10) / 10;
+  return Math.round(matchTotal);
 }
 
 // ── Latest-week captain badge for a player ────────
@@ -167,17 +167,17 @@ export function renderLeaderboard(t) {
 
   ranked.forEach((team, i) => {
     const isLeader = i === 0;
-    const diff = i !== 0 ? prevPoints - (team.total || 0) : 0;
-    prevPoints = team.total || 0;
+    const prevTotal = Math.round(prevPoints || 0);
+    const currTotal = Math.round(team.total || 0);
+    const diff = i !== 0 ? prevTotal - currTotal : 0;
+    prevPoints = currTotal;
     const rankColor = isLeader ? '#10b981' : '#f87171';
     const statusLbl = isLeader
       ? '🟢 Leader'
-      : `🔴 ${diff % 1 === 0 ? diff : diff.toFixed(1)} pts behind`;
+      : `🔴 ${diff} pts behind`;
     const ownerTag = team.owner && norm(team.owner) !== norm(team.name)
       ? `<span style="color:var(--acc)">👤 ${escHtml(team.owner)}</span>` : '';
-    const displayTotal = (team.total || 0) % 1 === 0
-      ? (team.total || 0)
-      : (team.total || 0).toFixed(1);
+    const displayTotal = currTotal;
 
     const row = document.createElement('div');
     row.className = 'team-row';
@@ -235,15 +235,22 @@ export function renderLeaderboard(t) {
         let cap = {};
         if (m.date) {
           const matchTs = new Date(m.date).getTime();
-          const exactWk = weekKey(new Date(m.date));
-          if (wc[exactWk]?.[team.id]) {
-            cap = wc[exactWk][team.id];
+          const matchWk = weekKey(new Date(m.date));
+          const tId = String(team.id);
+          
+          if (wc[matchWk]?.[tId]) {
+            cap = wc[matchWk][tId];
           } else {
+            let found = false;
             for (const wk of sortedWks) {
-              if (new Date(wk).getTime() <= matchTs && wc[wk]?.[team.id]) {
-                cap = wc[wk][team.id];
+              if (new Date(wk).getTime() <= matchTs && wc[wk]?.[tId]) {
+                cap = wc[wk][tId];
+                found = true;
                 break;
               }
+            }
+            if (!found && sortedWks.length && wc[sortedWks[0]]?.[tId]) {
+              cap = wc[sortedWks[0]][tId];
             }
           }
         }
@@ -251,7 +258,7 @@ export function renderLeaderboard(t) {
         const isC = cap && String(cap.captain) === String(p.id);
         const isVC = cap && String(cap.vc) === String(p.id);
         const mult = isC ? 2 : isVC ? 1.5 : 1;
-        total = Math.round(total * mult * 10) / 10;
+        total = Math.round(total * mult);
 
         return `
           <tr style="border-bottom:1px solid #222;cursor:pointer;background:#000;transition:background .15s"
@@ -260,7 +267,6 @@ export function renderLeaderboard(t) {
               onclick="event.stopPropagation();window.switchTab('matches');window.showMatchDetail('${escAttr(m.id)}')">
             <td style="padding:7px 8px;font-size:12px;color:#fff">${escHtml(m.name || '')}</td>
             <td style="padding:7px 8px;text-align:right;font-size:12px;font-weight:700;white-space:nowrap">
-              ${mult > 1 ? `<span style="color:#888;text-decoration:line-through;margin-right:4px">${Math.round(total / mult * 10) / 10}</span>` : ''}
               <span style="background:#fff;color:#000;padding:3px 8px;border-radius:999px;font-weight:800">
                 ${total > 0 ? '+' : ''}${total}
               </span>
@@ -304,9 +310,9 @@ export function renderLeaderboard(t) {
               </thead>
               <tbody>
                 ${matchRows
-            ? matchRows
-            : `<tr><td colspan="2" style="color:#666;font-size:11px;padding:8px;background:#000">No points yet</td></tr>`
-          }
+          ? matchRows
+          : `<tr><td colspan="2" style="color:#666;font-size:11px;padding:8px;background:#000">No points yet</td></tr>`
+        }
               </tbody>
             </table>
           </div>

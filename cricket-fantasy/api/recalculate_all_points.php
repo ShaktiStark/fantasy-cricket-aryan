@@ -15,8 +15,8 @@ try {
   $stmt = $pdo->query("SELECT * FROM matches WHERE scorecard_raw IS NOT NULL AND scorecard_raw != ''");
   $matches = $stmt->fetchAll();
 
-  // Load all players
-  $pStmt = $pdo->query("SELECT * FROM players");
+  // Load all players including active_from_date
+  $pStmt = $pdo->query("SELECT *, active_from_date FROM players");
   $allPlayers = $pStmt->fetchAll();
 
   $updateP = $pdo->prepare("
@@ -50,8 +50,16 @@ try {
       $wcMap[$w['team_id']] = ['captain' => (string)$w['captain_id'], 'vc' => (string)$w['vc_id']];
     }
 
+    // Get match date as a timestamp
+    $matchDateTs = strtotime($match['date'] ?? 'now');
+
     foreach($allPlayers as &$p) {
       if ($p['team_id'] == 0) continue; // safety
+
+      // Skip if this player joined the team AFTER this match was played
+      if (!empty($p['active_from_date']) && strtotime($p['active_from_date']) > $matchDateTs) {
+        continue;
+      }
 
       $pname = normName($p['name']);
       $cricTeam = $p['cricket_team'] ?? '';

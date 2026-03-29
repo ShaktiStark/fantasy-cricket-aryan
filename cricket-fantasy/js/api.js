@@ -7,7 +7,7 @@ import { API_BASE } from './config.js';
 // ── Load all tournaments from DB ──────────────────
 export async function loadTournamentsFromServer() {
   try {
-    const res = await fetch(`api/get_tournaments.php?t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetch(`data/tournaments.json?t=${Date.now()}`, { cache: 'no-store' });
     const j   = await res.json();
 
     if (j && j.status === 'success' && Array.isArray(j.data)) {

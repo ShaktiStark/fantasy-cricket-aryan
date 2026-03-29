@@ -30,7 +30,6 @@ export function goPage(page, opts = {}) {
     topbar.style.display = 'none';
   } else {
     topbar.style.display      = 'block';
-    logoutBtn.style.display   = 'block';
     apiBadge.style.display    = state.user === 'admin' ? 'inline-block' : 'none';
     updateApiBadge();
   }

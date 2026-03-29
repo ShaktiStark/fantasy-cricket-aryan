@@ -2,8 +2,8 @@
 // STATE — single source of truth
 // ═══════════════════════════════════════════════════
 export const state = {
-  user:        null,
-  page:        'login',
+  user:        'player',
+  page:        'user-home',
   prevPage:    null,
   tournaments: [],
   tId:         null,
